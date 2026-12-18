@@ -97,6 +97,13 @@ textarea.field{min-height:130px;resize:vertical}
 .end__guide:hover{color:var(--blaze)}
 .end__form{display:flex;flex-direction:column;gap:10px}
 .end__form .btn{background:var(--bone);color:#0a0a0a}
+/* Top bar: the quiz is a standalone page, so it carries its own way home. */
+.qtop{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 0}
+.qtop__home{display:block;transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.qtop__home:hover{transform:rotate(-8deg) scale(1.08)}
+.qtop__home img{height:36px;width:auto;display:block}
+.qtop__mail{color:var(--bone);text-decoration:none;font-size:13px;opacity:.72}
+.qtop__mail:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 </style>
 <title>Find your setup | Tyler Kosec Media</title>
 <meta name="description" content="Four taps, about 30 seconds. Tell me what is broken and I will tell you where I would start.">
@@ -120,6 +127,11 @@ textarea.field{min-height:130px;resize:vertical}
 <link rel="preconnect" href="https://i.ytimg.com">
 </head>
 <body>
+
+<div class="qtop">
+  <a class="qtop__home" href="/" aria-label="Tyler Kosec Media, home"><img src="assets/dog-mark-white.png" alt=""></a>
+  <a class="qtop__mail" href="mailto:tyler@tylerkosec.com">tyler@tylerkosec.com</a>
+</div>
 
 <div class="wrap" id="app"></div>
 
@@ -199,11 +211,11 @@ const LATER = { VIDEO:"video worth posting", SOCIAL:"someone running your feed",
   SITE:"a website that matches the work", CALLS:"catching the calls that slip", ALL:"the whole department" };
 
 const OFFER = {
-  entry:["Package 1","1 shoot day, 6 Social-First Videos, 2 carousels, a Signature Video every other month","$1,000/mo"],
-  v2500:["Package 2","1 shoot day, 2 Signature Videos, 6 Social-First Videos, 2 carousels","$2,500/mo"],
+  entry:["Package 1","1 shoot day, 6 Trend Reels, 2 carousels, a Spotlight Video every other month","$1,000/mo"],
+  v2500:["Package 2","1 shoot day, 2 Spotlight Videos, 6 Trend Reels, 2 carousels","$2,500/mo"],
   post: ["Optional posting","I put it all out for you, captions and sizes","+$1,000/mo"],
-  v4000:["Package 3","1 shoot day, 4 Signature, 10 Social-First, 4 carousels, a brand film every quarter, social media management","$4,000/mo"],
-  dept: ["Package 4","3 shoot days, 8 Signature, 20 Social-First, 10 carousels, a brand film every month, social media management","From $10,000/mo"],
+  v4000:["Package 3","1 shoot day, 4 Spotlight Videos, 10 Trend Reels, 4 carousels, a brand film every quarter, social media management","$4,000/mo"],
+  dept: ["Package 4","3 shoot days, 8 Spotlight Videos, 20 Trend Reels, 10 carousels, a brand film every month, social media management","From $10,000/mo"],
   land: ["Landing Page","One page. Who you are, what you do, how to reach you","$500"],
   biz:  ["Full Website","Up to 5 pages, a page for each main service, your own photos and video","$2,500"],
   svc:  ["Journey page","Your whole story in one scroll, built around your own video","$5,000"],

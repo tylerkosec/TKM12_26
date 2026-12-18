@@ -39,6 +39,11 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 .intro__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .intro:after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.35);z-index:1;pointer-events:none}
 .intro__say{position:relative;z-index:2;color:var(--bone);font-size:clamp(3rem,10vw,9rem);text-align:center;padding:0 var(--gut);pointer-events:none}
+/* Hero call to action: booking is reachable in the first screen, no quiz in the way. */
+.intro__cta{position:absolute;left:0;right:0;bottom:clamp(84px,14vh,140px);z-index:3;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 var(--gut)}
+.intro__cta .btn{margin:0}
+.top__mail{opacity:.72}
+.top__mail:hover{opacity:1}
 .intro__sub{z-index:2;position:absolute;left:var(--gut);bottom:26px;font:600 12px var(--body);color:#777}
 .cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;font-weight:700;font-size:13px;opacity:0}
 .cue:after{content:"";display:block;width:2px;height:34px;background:#fff;margin:10px auto 0;animation:cue 1.4s infinite}
@@ -58,6 +63,26 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 .clip:nth-child(3n+1){background:#d3d3d3}.clip:nth-child(3n+2){background:#b7b7b7}.clip:nth-child(3n){background:#e8e8e8}
 .clip.gone{visibility:hidden}
 .vid__hint{position:absolute;left:var(--gut);bottom:22px;font:600 12px var(--body);color:#888}
+
+/* PHONES: the examples become a real swipe row instead of 340svh of scroll-jacking.
+   Browsing sideways is optional — scroll straight past and you lose nothing.
+   Card widths are set so the NEXT card is always visibly cut off at the edge:
+   a half-seen card is the strongest "there's more this way" cue there is. */
+@media (max-width:720px){
+  .vid{height:auto}
+  .vid__stage{position:static;height:auto;overflow:visible;perspective:none;padding:clamp(70px,11vh,110px) 0 26px}
+  .vid__h{position:static;padding:0 var(--gut);margin:0 0 20px}
+  .vid__track{position:static;top:auto;display:flex;gap:14px;align-items:center;
+    overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;transform:none!important;
+    padding:0 var(--gut) 18px;transform-style:flat}
+  .vid__track::-webkit-scrollbar{display:none}
+  .vid__track .clip{scroll-snap-align:center;transform:none!important;flex:0 0 auto}
+  .vid__track .clip.h{width:84vw;aspect-ratio:16/9}
+  .vid__track .clip.v{width:46vw;aspect-ratio:9/16}
+  .vid__hint{position:static;padding:0 var(--gut);margin-top:4px}
+  .vid__stage{padding-bottom:46px}
+}
 .modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;perspective:1400px}
 .modal__bg{position:absolute;inset:0;background:rgba(0,0,0,.93);opacity:0}
 .modal__card{position:relative;background:var(--bone);color:#000;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;font-weight:700;padding:20px}
@@ -522,15 +547,16 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preload" as="image" href="assets/sizzle-reel-poster.webp" fetchpriority="high">
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Tyler Kosec Media: video, social media, websites and an AI receptionist for businesses in Loveland and Northern Colorado</h1>
 
 <div class="top"><a class="top__home" id="home" href="#" aria-label="Tyler Kosec Media, home"><img src="assets/dog-mark-white.png" alt=""></a>
-  <nav class="top__nav" aria-label="Main"><a href="/work">Work</a><a href="/websites">Websites</a><a href="/pricing">Pricing</a><a href="/fit">Contact</a></nav>
+  <nav class="top__nav" aria-label="Main"><a href="/work">Work</a><a href="/websites">Websites</a><a href="/pricing">Pricing</a><a href="https://cal.com/tyler-kosec-iyhtld/15min">Book a call</a><a class="top__mail" href="mailto:tyler@tylerkosec.com">tyler@tylerkosec.com</a></nav>
   <button class="top__m" id="menuBtn" type="button" aria-expanded="false">Menu</button></div>
 <div class="menu" id="menu"><button class="menu__x" id="menuX" type="button">Close</button>
-  <nav><a href="/work">Work</a><a href="/websites">Websites</a><a href="/pricing">Pricing</a><a href="/fit">Contact</a></nav></div>
+  <nav><a href="/work">Work</a><a href="/websites">Websites</a><a href="/pricing">Pricing</a><a href="https://cal.com/tyler-kosec-iyhtld/15min">Book a call</a><a href="mailto:tyler@tylerkosec.com">tyler@tylerkosec.com</a></nav></div>
 
 <div class="ld" id="ld" aria-hidden="true">
   <svg id="ldSvg"><path id="ldP" pathLength="1" d="M0 0"/><path id="ldO" pathLength="1" d="M0 0"/></svg>
@@ -541,8 +567,12 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 <div class="wrap" id="wrap">
 
 <section class="intro">
-  <video class="intro__vid" autoplay muted loop playsinline src="assets/sizzle-reel.mp4"></video>
+  <video class="intro__vid" autoplay muted loop playsinline preload="metadata" poster="assets/sizzle-reel-poster.webp" src="assets/sizzle-reel.mp4"></video>
   <div class="intro__say disp">Somebody’s <i>always watching.</i></div>
+  <div class="intro__cta">
+    <a class="btn" href="https://cal.com/tyler-kosec-iyhtld/15min">Book a call</a>
+    <a class="btn ghost" href="mailto:tyler@tylerkosec.com">Email me</a>
+  </div>
   <div class="cue">Scroll</div>
 </section>
 
@@ -645,7 +675,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
     <div class="yell__text">
       <h2 class="yell__p">If you yell once a day in a parking lot, <i>no one knows what you're talking about</i></h2>
       <h2 class="yell__p">If you yell all day, every day, <i>they start to get the idea</i></h2>
-      <div class="yell__p c"><h2>We make it<br>We post it<br><i>We manage it</i></h2><a class="btn" href="/pricing">See the packages</a><a class="btn ghost" href="/fit">Book a call</a></div>
+      <div class="yell__p c"><h2>We make it<br>We post it<br><i>We manage it</i></h2><a class="btn" href="/pricing">See the packages</a><a class="btn ghost" href="https://cal.com/tyler-kosec-iyhtld/15min">Book a call</a></div>
     </div>
     <div class="mo" id="mo" aria-hidden="true">
       <div class="mo__n" id="moN"><b id="calN">0</b><span>posts in one month<em>Based on Package 3</em></span></div>
@@ -659,7 +689,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
     <h2 class="ysd r" id="ysdR"><i>it?</i></h2>
     <div class="win winB bio" id="winB2">
       <div class="photo"><img src="assets/bio-photo.jpg" alt="Tyler Kosec" style="width:100%;height:100%;object-fit:cover;object-position:62% 40%;border-radius:inherit" loading="lazy" decoding="async"></div>
-      <div><h2>Tyler <i>Kosec</i></h2><p>I started making videos for my own metal band, then for the rest of the scene, and ended up working with bands I loved as a kid. That's where my eye and my editing come from. I'm a dad first, and I love working with parents who are building a business for their family, because that's exactly what I'm doing too. I get invested in your business and want what I make to actually work for you. There's more than enough out there for all of us.</p><a class="btn" href="/fit">Book a call</a></div>
+      <div><h2>Tyler <i>Kosec</i></h2><p>I started making videos for my own metal band, then for the rest of the scene, and ended up working with bands I loved as a kid. That's where my eye and my editing come from. I'm a dad first, and I love working with parents who are building a business for their family, because that's exactly what I'm doing too. I get invested in your business and want what I make to actually work for you. There's more than enough out there for all of us.</p><a class="btn" href="https://cal.com/tyler-kosec-iyhtld/15min">Book a call</a></div>
     </div>
   </div>
 </section>
@@ -675,7 +705,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
     <div><a href="/fit">Find your setup</a><a href="https://instagram.com/tylerkosec">Instagram</a><a href="https://www.linkedin.com/in/tylerkosecmedia">LinkedIn</a></div>
   </div>
   <div class="ft__mid">
-    <a class="ft__btn" id="ftBtn" href="/fit" aria-label="Let's talk. Take the quiz and book a call."><span class="ft__dogw"><img class="ft__col" id="ftCol" src="assets/dog-collar-blaze.png" alt="" loading="lazy" decoding="async"><img class="ft__dog" src="assets/dog-nocollar-blaze.png" alt="" loading="lazy" decoding="async"></span><span class="ft__cta">Let's talk</span></a>
+    <a class="ft__btn" id="ftBtn" href="https://cal.com/tyler-kosec-iyhtld/15min" aria-label="Let's talk. Book a call."><span class="ft__dogw"><img class="ft__col" id="ftCol" src="assets/dog-collar-blaze.png" alt="" loading="lazy" decoding="async"><img class="ft__dog" src="assets/dog-nocollar-blaze.png" alt="" loading="lazy" decoding="async"></span><span class="ft__cta">Let's talk</span></a>
     <a class="ft__mail" href="mailto:tyler@tylerkosec.com">tyler@tylerkosec.com</a>
     <div class="ft__c">&copy; 2026 &middot; Loveland, Colorado</div>
     <nav class="ft__svc" aria-label="Services"><a href="/video-production-northern-colorado">Video production</a><a href="/social-media-management-northern-colorado">Social media management</a><a href="/website-design-northern-colorado">Website design</a><a href="/ai-receptionist-northern-colorado">AI receptionist</a><a href="/music-video-production-colorado">Music video</a><a href="/video-production-golf-courses">Golf courses</a><a href="/video-production-contractors">Contractors</a><a href="/drone-video-northern-colorado">Drone</a><a href="/faq">Questions</a></nav>
@@ -771,6 +801,11 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 
   var laps=[].slice.call(document.querySelectorAll('.lap[data-tilt]'));
   var vid=$('vid'),track=$('track'),clips=[].slice.call(track.children);
+  /* Phones get a native swipe row instead of the scroll-driven horizontal rig. */
+  var VSWIPE=matchMedia('(max-width:720px)'),vidCleared=false;
+  var vhint=document.querySelector('.vid__hint');
+  function vidHint(){if(vhint)vhint.textContent=VSWIPE.matches?'Swipe for more. Tap a clip to open it.':'Scroll. Tap a clip to open it.'}
+  vidHint();VSWIPE.addEventListener('change',vidHint);
   var gs=$('gs'),s2=$('s2'),s3=$('s3'),s1=$('s1'),feed=$('feed'),dls=[].slice.call(document.querySelectorAll('.dl')),fcols=[].slice.call(document.querySelectorAll('.fcol'));
   var gspF=$('gspF'),gspN=$('gspN'),gspV=$('gspV'),gspL=$('gspL'),gspTicks=[];
   for(var ti=0;ti<=10;ti++){var tk=document.createElement('span');tk.style.top=(ti*10)+'%';$('gspT').appendChild(tk);gspTicks.push(tk)}
@@ -787,12 +822,12 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
   var ans=$('ans'),ring=$('ring'),alns=[],aphs=[];
   var yell=$('yell'),yps=[].slice.call(document.querySelectorAll('.yell__p'));
   var ball=document.createElement('span');ball.className='ball';$('fall').appendChild(ball);
-  /* the month: 30 days starting on a Wednesday, posts on 18 of them ($4,000 month: 4 Signature, 10 Social-First, 4 carousels) */
+  /* the month: 30 days starting on a Wednesday, posts on 18 of them ($4,000 month: 4 Spotlight, 10 Trend Reels, 4 carousels) */
   var calG=$('calG'),calEl=$('cal'),cells={};
   for(var ci=0;ci<35;ci++){var dd=ci-1,cel=document.createElement('span');
     if(dd<1||dd>30){cel.className='cal__d x'}else{cel.className='cal__d';cel.textContent=dd;cells[dd]=cel}
     calG.appendChild(cel)}
-  var postDays=[1,3,4,6,8,10,11,13,15,17,18,20,22,24,25,27,29,30],kinds='sffcfsfcfsffcfsffc'.split(''),names={s:'Signature',f:'Social-First',c:'Carousel'},mcs=[];
+  var postDays=[1,3,4,6,8,10,11,13,15,17,18,20,22,24,25,27,29,30],kinds='sffcfsfcfsffcfsffc'.split(''),names={s:'Spotlight',f:'Trend Reel',c:'Carousel'},mcs=[];
   kinds.forEach(function(k,i){var m=document.createElement('span');m.className='mc '+k;m.textContent=names[k];m.style.zIndex=10+i;$('mo').appendChild(m);mcs.push({e:m,cell:cells[postDays[i]]})});
   /* pieces: 4 quarters make the ball; 6 more shapes burst out of it. Each gets a fixed throw. */
   var pcs=[],pcDefs=['q q0','q q1','q q2','q q3','x pill k','x half b','x dot k','x pill b','x qs k','x dot o'];
@@ -966,12 +1001,19 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
       el.style.perspective='1800px';
     });
 
-    var vp=prog(vid,vh),maxX=Math.max(0,track.scrollWidth-w),tx=-vp*maxX;
-    track.style.transform='translate3d('+tx.toFixed(1)+'px,-50%,0)';
-    clips.forEach(function(c){
-      var cx=c.offsetLeft+c.offsetWidth/2+tx,d=(cx-w/2)/w,ad=Math.abs(d),hx=c._hx||0,hy=c._hy||0;
-      c.style.transform='translate3d(0,'+(-ad*ad*60).toFixed(1)+'px,'+(-ad*260).toFixed(1)+'px) rotateY('+((-d*42)+hx*9).toFixed(1)+'deg) rotateX('+(hy*-8).toFixed(1)+'deg) scale('+(1-ad*0.1).toFixed(3)+')';
-    });
+    /* On phones the clips are a real swipe row (CSS scroll-snap), so the scroll-driven
+       horizontal rig is skipped entirely and any inline transforms are cleared once. */
+    if(!VSWIPE.matches){
+      var vp=prog(vid,vh),maxX=Math.max(0,track.scrollWidth-w),tx=-vp*maxX;
+      track.style.transform='translate3d('+tx.toFixed(1)+'px,-50%,0)';
+      clips.forEach(function(c){
+        var cx=c.offsetLeft+c.offsetWidth/2+tx,d=(cx-w/2)/w,ad=Math.abs(d),hx=c._hx||0,hy=c._hy||0;
+        c.style.transform='translate3d(0,'+(-ad*ad*60).toFixed(1)+'px,'+(-ad*260).toFixed(1)+'px) rotateY('+((-d*42)+hx*9).toFixed(1)+'deg) rotateX('+(hy*-8).toFixed(1)+'deg) scale('+(1-ad*0.1).toFixed(3)+')';
+      });
+      vidCleared=false;
+    }else if(!vidCleared){
+      track.style.transform='';clips.forEach(function(c){c.style.transform=''});vidCleared=true;
+    }
 
     var gpRaw=prog(gs,vh),gp=clamp(gpRaw/0.85,0,1);
     /* the giant eye, last 15% of Get seen: it rises half into view, opens, then we dive into the pupil */
