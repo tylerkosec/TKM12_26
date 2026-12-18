@@ -40,10 +40,10 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 .intro:after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.35);z-index:1;pointer-events:none}
 .intro__say{position:relative;z-index:2;color:var(--bone);font-size:clamp(3rem,10vw,9rem);text-align:center;padding:0 var(--gut);pointer-events:none}
 /* Hero call to action: booking is reachable in the first screen, no quiz in the way. */
-.intro__cta{position:absolute;left:0;right:0;bottom:clamp(84px,14vh,140px);z-index:3;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 var(--gut)}
+.intro__cta{position:absolute;left:0;right:0;bottom:clamp(84px,14vh,140px);z-index:3;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding:0 var(--gut)}
 .intro__cta .btn{margin:0}
 /* Vanessa's rule: the point has to land in the first three seconds, so it sits on the hero, not ten screens down. */
-.intro__pitch{flex:0 0 100%;max-width:34em;margin:0 auto 6px;text-align:center;color:var(--bone);font-weight:700;font-size:clamp(.95rem,1.5vw,1.15rem);line-height:1.45;text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.intro__pitch{flex:0 0 100%;max-width:none;padding-inline:max(0px,calc((100% - 34em)/2));margin:0 0 6px;text-wrap:balance;text-align:center;color:var(--bone);font-weight:700;font-size:clamp(.95rem,1.5vw,1.15rem);line-height:1.45;text-shadow:0 1px 18px rgba(0,0,0,.55)}
 .top__mail{opacity:.72}
 .top__mail:hover{opacity:1}
 .intro__sub{z-index:2;position:absolute;left:var(--gut);bottom:26px;font:600 12px var(--body);color:#777}
@@ -775,7 +775,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
     })(last);
   }
   /* smooth scrolling: every scroll animation glides instead of stepping with each wheel notch */
-  if(window.Lenis&&!reduce){var lenis=new Lenis({lerp:0.09,wheelMultiplier:0.9,smoothWheel:true});window.__lenis=lenis;lenis.stop();
+  if(window.Lenis&&!reduce){var lenis=new Lenis({lerp:0.1,wheelMultiplier:0.9,smoothWheel:true});window.__lenis=lenis;lenis.stop();
     (function lraf(t){lenis.raf(t);requestAnimationFrame(lraf)})(performance.now())}
 
   [].slice.call(document.querySelectorAll('.lap')).forEach(function(l){
@@ -1300,8 +1300,19 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
   $('ftBtn').addEventListener('mouseenter',function(){flick(620+Math.random()*260)});
   function nameReveal(){var r=wrap.getBoundingClientRect().bottom,o=1-clamp(r/innerHeight,0,1);nm.classList.toggle('in',o>0.45);
     if(o>0.6&&!arrived){arrived=true;flick(1100+Math.random()*300)}if(o<0.2)arrived=false}
-  /* the dog is home: wherever you are, it takes you back to the top */
-  $('home').addEventListener('click',function(e){e.preventDefault();(window.__lenis?window.__lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:reduce?'auto':'smooth'}))});
+  /* the dog is home: wherever you are, it takes you back to the top. Close by, it glides;
+     from further down it fades out and back in at the top, so you're not dragged back
+     through every scene in reverse. */
+  var veil=document.createElement('div');veil.setAttribute('aria-hidden','true');
+  veil.style.cssText='position:fixed;inset:0;z-index:200;background:#0a0a0a;opacity:0;pointer-events:none;transition:opacity .22s ease';
+  document.body.appendChild(veil);
+  $('home').addEventListener('click',function(e){e.preventDefault();
+    var L=window.__lenis;
+    if(reduce){scrollTo(0,0);return}
+    if(scrollY<innerHeight*1.5){L?L.scrollTo(0,{duration:0.9}):scrollTo({top:0,behavior:'smooth'});return}
+    veil.style.opacity='1';
+    setTimeout(function(){L?L.scrollTo(0,{immediate:true,force:true}):scrollTo(0,0);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){veil.style.opacity='0'})})},240)});
   addEventListener('scroll',nameReveal,{passive:true});nameReveal();
   addEventListener('scroll',paint,{passive:true});addEventListener('resize',function(){layoutFlow();sizeFooter();ascSize();ascBuild();buildEyes();paint()});paint();
 })();

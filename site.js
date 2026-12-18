@@ -70,5 +70,5 @@
   });
 
   /* smooth scrolling, same engine as the journey page */
-  if(window.Lenis&&!reduce){var lenis=new Lenis({lerp:.09,wheelMultiplier:.9,smoothWheel:true});window.__lenis=lenis;(function r(t){lenis.raf(t);requestAnimationFrame(r)})(performance.now())}
+  if(window.Lenis&&!reduce){var lenis=new Lenis({lerp:.1,wheelMultiplier:.9,smoothWheel:true});window.__lenis=lenis;(function r(t){lenis.raf(t);requestAnimationFrame(r)})(performance.now())}
 })();
