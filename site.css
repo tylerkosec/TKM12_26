@@ -513,3 +513,30 @@ button.iph:hover .play{transform:scale(1.12);background:#fff}
 .sizes--six .size:nth-child(5){background:var(--blue);color:#fff}
 .sizes--six .size:nth-child(6){background:var(--blaze);color:#0a0a0a}
 .sizes--six .size:nth-child(6) h3 i{color:#fff}
+
+/* POST TYPES, one system for the whole site. The colour says what kind it is, the icon says which one:
+   black = the shoot day, blue = a video, orange = a still. */
+.ico,.key--big .ico{background:var(--blue)!important;box-shadow:none!important;color:#fff;display:flex;align-items:center;justify-content:center}
+.ico:after{content:none!important;display:none!important}
+.ico svg{width:auto;height:62%;max-height:40px;display:block}
+.ico.d{background:#0a0a0a!important;box-shadow:inset 0 0 0 2px var(--bone)!important}
+.ico.c,.ico.g{background:var(--blaze)!important;color:#0a0a0a}
+.key.key--six{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:18px 14px}
+.key--big b small{display:block;font:600 10px/1.3 var(--body);text-transform:none;letter-spacing:.02em;opacity:.65;margin-top:3px}
+.keyw__fam{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 clamp(16px,2.2vw,22px)}
+.keyw__fam span{font:900 clamp(.95rem,1.5vw,1.25rem)/1 var(--display);text-transform:uppercase;padding:10px 14px;border-radius:10px}
+.keyw__fam .fd{background:#0a0a0a;color:#fff;box-shadow:inset 0 0 0 2px var(--bone)}.keyw__fam .fv{background:var(--blue);color:#fff}.keyw__fam .fs{background:var(--blaze);color:#0a0a0a}
+.mcal__d i{display:flex!important;align-items:center;justify-content:center;background:var(--blue)!important;box-shadow:none!important;border:0!important;color:#fff;border-radius:6px}
+.mcal__d i svg{height:62%;max-height:30px;width:auto}
+.mcal__d i.d{background:#0a0a0a!important;box-shadow:inset 0 0 0 2px var(--bone)!important}
+.mcal__d i.c,.mcal__d i.g{background:var(--blaze)!important;color:#0a0a0a}
+.mcal__k{gap:8px 16px;font-size:12px}
+.mcal__k u{width:22px!important;height:22px!important;border-radius:5px!important;display:flex!important;align-items:center;justify-content:center;background:var(--blue)!important;box-shadow:none!important;border:0!important;color:#fff}
+.mcal__k u svg{width:14px;height:14px}
+.mcal__k u.d{background:#0a0a0a!important;box-shadow:inset 0 0 0 2px var(--bone)!important}
+.mcal__k u.c,.mcal__k u.g{background:var(--blaze)!important;color:#0a0a0a}
+.stat--shoot{background:#0a0a0a!important;color:#fff!important;box-shadow:inset 0 0 0 2px var(--bone)!important}
+.stat--video{background:var(--blue)!important;color:#fff!important}
+/* every row of phones on the Work page is the same size: five to a row, short rows centred */
+.phones{--pg:clamp(18px,2.6vw,40px)}
+@media (min-width:761px){.phones{gap:var(--pg);grid-template-columns:repeat(var(--n,4),calc((100% - 4 * var(--pg)) / 5));justify-content:center}}
