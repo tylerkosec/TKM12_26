@@ -1,0 +1,24 @@
+# Cloudflare Pages headers.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Images, video, fonts and the guide PDF. 30 days. If a file is replaced with
+# new content, give it a new filename so returning visitors get the new one.
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+# The quiz result page and the form success page stay out of search.
+/thanks
+  X-Robots-Tag: noindex
+/thanks.html
+  X-Robots-Tag: noindex
+
+# The preview address must never be indexed, or Google sees two copies of the
+# site. Only the real domain is indexable.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

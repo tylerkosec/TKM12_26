@@ -1,0 +1,26 @@
+# Cloudflare Pages redirects. One rule per line: from, to, status.
+# Every path here was in the live sitemap or linked from the live site, so it
+# gets a real 301 to the page that now covers the same thing.
+
+# Retired Dec 2026 (growth-partner pivot). The local pages become the offer.
+/website-design-northern-colorado            /websites  301
+/website-design-northern-colorado.html       /websites  301
+/video-production-northern-colorado          /pricing   301
+/video-production-northern-colorado.html     /pricing   301
+/social-media-management-northern-colorado   /pricing   301
+/social-media-management-northern-colorado.html /pricing 301
+/ai-receptionist-northern-colorado           /pricing   301
+/ai-receptionist-northern-colorado.html      /pricing   301
+
+# Older retired pages, already redirecting on the live site.
+/content.html   /work      301
+/website.html   /websites  301
+
+# The guide PDF moved under assets/. Old emails link to the first address.
+/guide/TKM-Selfie-Reel-Layouts.pdf   /assets/guide/TKM-Selfie-Reel-Layouts.pdf   301
+
+# Deliberately NOT redirected, so they return a real 404 (a redirect to a
+# loosely related page counts as a "soft 404" with Google):
+#   /drone-video-northern-colorado, /video-production-golf-courses,
+#   /video-production-contractors, /music-video-production-colorado,
+#   /bands and /band.html
