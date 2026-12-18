@@ -508,3 +508,8 @@ button.iph:hover .play{transform:scale(1.12);background:#fff}
 .terms li{background:var(--blue);color:#fff;border-radius:22px;padding:22px 24px;font-size:14px;line-height:1.6}
 .terms b{display:block;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(1.4rem,2.2vw,2rem);line-height:.95;margin-bottom:8px}
 .sc--bone .terms li{background:#0a0a0a}
+/* websites: six tiles of what the build includes, shorter than the old three sizes */
+.sizes--six .size{min-height:clamp(210px,30vh,300px)}
+.sizes--six .size:nth-child(5){background:var(--blue);color:#fff}
+.sizes--six .size:nth-child(6){background:var(--blaze);color:#0a0a0a}
+.sizes--six .size:nth-child(6) h3 i{color:#fff}
