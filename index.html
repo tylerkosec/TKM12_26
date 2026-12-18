@@ -384,15 +384,18 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 .cal__d{position:relative;border:1.5px solid rgba(0,0,0,.12);border-radius:6px;padding:4px 5px;font:700 9px var(--body);color:#9a9a9a}
 .cal__d.x{border-color:transparent}
 .mc{position:absolute;left:0;top:0;width:32vh;height:40vh;border-radius:14px;display:flex;align-items:flex-end;padding:16px;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(1.3rem,2.6vh,2rem);line-height:.95;transform-origin:0 0;will-change:transform;opacity:0;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-/* Post types, coloured the same everywhere on the site (see the key on the pricing page).
-   Videos are warm or black, stills are blue. Produced video is the polished one, one a week. */
-.mc.p{background:var(--blaze);color:#000}.mc.s{background:#ffbf94;color:#000}.mc.f{background:#0a0a0a;color:#fff}.mc.c{background:var(--blue);color:#fff}.mc.g{background:#a9b6ff;color:#000}
+/* Post types, the same everywhere on the site (see the key on the pricing page). Four brand colours only,
+   so the two "cousins" get a ring: orange = feature videos, black = Trend Reels, blue = stills.
+   Produced video is solid orange, Spotlight is orange with a black ring; carousel is solid blue, graphic is blue with a black ring. */
+.mc.p{background:var(--blaze);color:#000}.mc.s{background:var(--blaze);color:#000;box-shadow:inset 0 0 0 7px #0a0a0a}.mc.f{background:#0a0a0a;color:#fff}.mc.c{background:var(--blue);color:#fff}.mc.g{background:var(--blue);color:#fff;box-shadow:inset 0 0 0 7px #0a0a0a}
 .mc:before{content:"";position:absolute;right:16px;top:16px}
+.mc.s,.mc.g{padding:22px}.mc.s:before,.mc.g:before{right:22px;top:22px}
 .mc.p:before{border-left:22px solid #000;border-top:14px solid transparent;border-bottom:14px solid transparent}
 .mc.s:before{width:22px;height:22px;border:3px solid #000;border-radius:50%}
-.mc.g:before{width:24px;height:18px;border:3px solid #000;border-radius:3px}
+.mc.g:before{width:24px;height:18px;border:3px solid #fff;border-radius:3px}
 .mc.f:before{width:18px;height:26px;border:3px solid #fff;border-radius:4px}
 .mc.c:before{width:20px;height:20px;border:3px solid #fff;box-shadow:6px -6px 0 -2px var(--blue),6px -6px 0 1px #fff}
+@media (max-width:760px){.mc.s,.mc.g{padding:11px}.mc.s{box-shadow:inset 0 0 0 4px #0a0a0a}.mc.g{box-shadow:inset 0 0 0 4px #0a0a0a}.mc.s:before,.mc.g:before{right:12px;top:12px}}
 @media (max-width:760px){.mc{width:17vh;height:21vh;padding:8px;border-radius:9px;font-size:.75rem}.mc:before{transform:scale(.55);transform-origin:top right}.cal{left:var(--gut);right:var(--gut);width:auto;top:57vh;height:39vh}.mo__n{top:auto;bottom:41vh;right:var(--gut)}.mo__n span{display:none}.cal__fp{display:none}}
 /* (old profile grid, no longer used) */
 .grid{position:absolute;right:var(--gut);top:13vh;bottom:6vh;width:calc(81vh / 2);z-index:1;display:flex;flex-direction:column;gap:12px;opacity:0}
