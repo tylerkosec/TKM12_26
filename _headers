@@ -10,7 +10,7 @@
 /assets/*
   Cache-Control: public, max-age=2592000
 
-# The quiz result page and the form success page stay out of search.
+# The after-booking page stays out of search.
 /thanks
   X-Robots-Tag: noindex
 /thanks.html
