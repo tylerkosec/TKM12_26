@@ -54,7 +54,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ---------- 2 video row ---------- */
-.vid{height:340svh;background:var(--black)}
+.vid{height:260svh;background:var(--black)}
 .vid__stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1100px}
 .vid__h{position:absolute;left:var(--gut);top:clamp(70px,12vh,130px);z-index:3;font-size:clamp(3rem,10vw,9rem);pointer-events:none}
 .vid__track{position:absolute;left:0;top:58%;display:flex;gap:4vw;padding:0 var(--gut);transform-style:preserve-3d}
@@ -96,7 +96,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 .modal__x{position:absolute;right:22px;top:18px;color:#fff;font-weight:700;cursor:pointer;z-index:2;background:none;border:0;font-size:16px}
 
 /* ---------- 3 get seen ---------- */
-.gs{height:540svh;background:transparent;z-index:3}
+.gs{height:430svh;background:transparent;z-index:3}
 .gs__stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .gs__s{position:absolute;inset:0;display:flex;align-items:center;padding:0 var(--gut);will-change:transform}
 .gs__s h2{position:relative;z-index:2}
@@ -144,7 +144,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 @media (max-width:760px){.gsp__num{font-size:10px}.gsp__num em{display:none}.gsp__ticks{display:none}}
 
 /* ---------- window zoom-outs (shared by both pushes) ---------- */
-.push{height:380svh;background:var(--black);z-index:2;margin-top:-100svh}
+.push{height:300svh;background:var(--black);z-index:2;margin-top:-100svh}
 .push__stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--black);color:#fff}
 .win{position:absolute;left:50%;top:50%;width:100vw;height:100vh;overflow:hidden;will-change:transform}
 .winA{background:var(--black);color:#000;display:flex;align-items:flex-end;padding:30px;font:700 12px var(--body)}
@@ -234,7 +234,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 .fin__flash{position:absolute;inset:0;background:var(--black);opacity:0;z-index:6;pointer-events:none}
 
 /* ---------- 7b the three answers arrive like texts ---------- */
-.ans{height:725svh;background:transparent;z-index:2;margin-top:-100svh}
+.ans{height:560svh;background:transparent;z-index:2;margin-top:-100svh}
 .ans__stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0a0a0a;color:#fff;display:flex;align-items:center;gap:4vw;padding:0 var(--gut)}
 .ans__t{position:relative;flex:1 1 auto;height:70vh}
 .ans__ln{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,22px)}
@@ -346,7 +346,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 @media (max-width:760px){.ans__stage{flex-direction:column;justify-content:center;align-items:stretch;gap:14px}.ans__t{height:34vh;width:100%}.bub{font-size:clamp(1.8rem,9vw,3.4rem)}.ans__ph{width:min(46vw,200px);height:min(34vh,330px);align-self:center}}
 
 /* ---------- 8 parking lot ---------- */
-.yell{height:720svh;background:#0a0a0a;color:#000;z-index:1;margin-top:-100svh}
+.yell{height:600svh;background:#0a0a0a;color:#000;z-index:1;margin-top:-100svh}
 .yell__stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bone)}
 .yell__stage.dk{background:#0a0a0a}
 .yell__win{z-index:1}
@@ -502,8 +502,8 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 .rs button{margin-top:22px;background:var(--blaze);color:#000;border:0;border-radius:999px;padding:14px 26px;font:700 14px var(--body);cursor:pointer}
 @media (max-width:760px){
   .gl--big span{display:none}
-  .gl--big{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .gl--big b{margin:0 !important;font-size:1.05rem !important;color:#fff !important}
+  .gl--big{cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .gl--big b{margin:0 !important;font-size:1.05rem !important;line-height:1.25;color:#fff !important}
   .gl--big:after{content:"Tap to read";font:700 11px var(--body);color:var(--blaze);white-space:nowrap}
   .gl__note{display:none}
 }
@@ -1166,7 +1166,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
     var sum=$('sum');sum.style.opacity=sIn;
     $('ansOr').style.background='rgb('+Math.round(lerp(255,26,sIn))+','+Math.round(lerp(106,48,sIn))+','+Math.round(lerp(19,230,sIn))+')';
     /* the phone lands centred, slides to the right third, and the panels come out of its left edge one by one */
-    var sph=$('sumPh'),phH=Math.min(vh*0.62,560),ips=phH/700,pw=334*ips,gp=w<760?16:44,gw=Math.min(520,Math.max(240,Math.min(1080,w-2*48)-pw-gp));
+    var sph=$('sumPh'),phH=Math.min(vh*(w<760?0.55:0.62),560),ips=phH/700,pw=334*ips,gp=w<760?16:44,gw=Math.min(520,Math.max(240,Math.min(1080,w-2*48)-pw-gp));
     sph.style.setProperty('--pw',pw.toFixed(1)+'px');sph.style.setProperty('--ph',phH.toFixed(1)+'px');$('ip').style.setProperty('--ips',ips.toFixed(4));
     var unitW=gw+gp+pw,ux=Math.max(16,(w-unitW)/2),uy=Math.max(vh*0.2,(vh-phH)/2+vh*0.06);
     var mvp=ease(clamp((P-406)/30,0,1)),phX=lerp(w/2-pw/2,w<760?w-pw*0.72:ux+gw+gp,mvp);
