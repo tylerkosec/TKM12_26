@@ -129,5 +129,6 @@
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="site.js"></script>
 <script>(function(){var q=[].slice.call(document.querySelectorAll('[data-bg],video[data-src]'));function go(e){if(e.dataset.bg){e.style.backgroundImage='url('+e.dataset.bg+')';e.removeAttribute('data-bg')}else if(e.dataset.src){e.src=e.dataset.src;e.removeAttribute('data-src');var p=e.play&&e.play();if(p&&p.catch)p.catch(function(){})}}if(!('IntersectionObserver' in window)){q.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){go(x.target);io.unobserve(x.target)}})},{rootMargin:'1200px 0px'});q.forEach(function(e){io.observe(e)})})();</script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>
