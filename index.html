@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 :root{--bone:#f7f4ee;--black:#0a0a0a;--blaze:#ff6a13;--blue:#1a30e6;--meta:#7a7a7a;--gut:clamp(20px,5vw,64px);
   --display:"Big Shoulders Display",Impact,sans-serif;--body:"Unbounded",system-ui,sans-serif;--sw:clamp(1.5px,.2vw,3px)}
@@ -553,8 +555,6 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 <meta name="twitter:image" content="https://tylerkosec.com/assets/og-card.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://tylerkosec.com/#business", "name": "Tyler Kosec Media", "url": "https://tylerkosec.com/", "logo": "https://tylerkosec.com/assets/dog-mark-blaze.png", "image": "https://tylerkosec.com/assets/og-card.png", "email": "tyler@tylerkosec.com", "description": "The media team for owners who have built something that works: video and social media every month, and paid ads on Meta and Google if they want them.", "address": {"@type": "PostalAddress", "addressRegion": "CO", "addressCountry": "US"}, "areaServed": {"@type": "Country", "name": "United States"}, "knowsAbout": ["Video production", "Social media management", "Paid social advertising", "Google Ads", "Web design", "Drone video"], "sameAs": ["https://instagram.com/tylerkosec", "https://www.linkedin.com/in/tylerkosecmedia"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Tyler Kosec Media", "url": "https://tylerkosec.com/"}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preload" as="image" href="assets/sizzle-reel-poster.webp" fetchpriority="high">
 </head>
@@ -576,7 +576,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
 <div class="wrap" id="wrap">
 
 <section class="intro">
-  <video class="intro__vid" autoplay muted loop playsinline preload="metadata" poster="assets/sizzle-reel-poster.webp" src="assets/sizzle-reel.mp4"></video>
+  <video class="intro__vid" autoplay muted loop playsinline preload="metadata" poster="assets/sizzle-reel-poster.webp"><source src="assets/sizzle-reel-720.mp4" type="video/mp4" media="(max-width: 760px)"><source src="assets/sizzle-reel.mp4" type="video/mp4"></video>
   <div class="intro__say disp">Somebody’s <i>always watching.</i></div>
   <div class="intro__cta">
     <p class="intro__pitch">Reach your customers through your content. We’re the media team for owners who’ve built something that works.</p>
@@ -621,7 +621,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
   <div class="push__stage">
     <h2 class="p1t2" id="pt2">Where do<br>you take<br>them?</h2>
     <div class="pblack" id="pBlack"></div><div class="win winA" id="winA"><video class="avid" autoplay muted loop playsinline preload="auto" data-src="assets/medinah-vertical.mp4"></video><div class="wdim" id="wDim"></div></div>
-    <div class="win winB" id="winB"><div class="imac"><i class="imac__al"></i><i class="imac__bz"></i><i class="imac__cam"><u></u><u></u></i><i class="imac__hinge"></i><i class="imac__col"><u class="imac__hole"></u></i><i class="imac__foot"><u></u><u></u></i></div><div class="shot"><video autoplay muted loop playsinline preload="auto" data-src="assets/sites/holy-iron-live.mp4"></video></div></div>
+    <div class="win winB" id="winB"><div class="imac"><i class="imac__al"></i><i class="imac__bz"></i><i class="imac__cam"><u></u><u></u></i><i class="imac__hinge"></i><i class="imac__col"><u class="imac__hole"></u></i><i class="imac__foot"><u></u><u></u></i></div><div class="shot"><video autoplay muted loop playsinline preload="auto" poster="assets/sites/holy-iron-live-poster.jpg" data-src="assets/sites/holy-iron-live.mp4"></video></div></div>
     <h2 class="p1t1" id="pt1">Now that you have their attention,</h2>
   </div>
 </section>
@@ -723,7 +723,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
   <div class="ft__name" id="ftName" aria-label="Kosec Media"></div>
 </footer>
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/assets/js/lenis.min.js"></script>
 <script>
 (function(){
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
@@ -782,7 +782,7 @@ i.ol{color:transparent;-webkit-text-stroke:var(--sw) var(--blaze)}
     l.innerHTML='<div class="lap__lid"><div class="lap__scr"'+(l.dataset.img?' style="background:#1d1d1f url('+l.dataset.img+') top center/cover;color:transparent"':'')+'>'+(l.dataset.label||'')+'</div></div><div class="lap__base"></div>';
   });
 
-  (function(){var tr=$('wtrack'),cards=['sites/cards/gws-1.jpg','sites/holy-iron.webp','sites/cards/hartman-1.jpg','sites/cards/holy-2.jpg','sites/cards/gws-2.jpg','sites/cards/hartman-2.jpg'];tr.innerHTML=cards.map(function(c){return '<div class="wcard" style="background-image:url(assets/'+c+');color:transparent"></div>'}).join('')})();
+  (function(){var tr=$('wtrack'),cards=['sites/cards/gws-1.webp','sites/holy-iron.webp','sites/cards/hartman-1.webp','sites/cards/holy-2.webp','sites/cards/gws-2.webp','sites/cards/hartman-2.webp'];tr.innerHTML=cards.map(function(c){return '<div class="wcard" style="background-image:url(assets/'+c+');color:transparent"></div>'}).join('')})();
   (function(){var m=$('menu'),b=$('menuBtn');function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(window.__lenis){o?window.__lenis.stop():window.__lenis.start()}}
     b.onclick=function(){set(true)};$('menuX').onclick=function(){set(false)}})();
   /* phones: lay the laptop scene out from the laptop itself, so the lines sit close to it and nothing floats in empty space */
