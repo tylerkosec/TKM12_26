@@ -7,6 +7,8 @@
   var BOOK='https://cal.com/tyler-kosec-iyhtld/30-min-meeting';
   var MAIL='tyler@tylerkosec.com';
   var LINKS=[['work','Work','/work'],['websites','Websites','/websites'],['pricing','Pricing','/pricing'],['contact','Book a growth call',BOOK]];
+  /* post-type icons, shared by the key and the calendars */
+  var ICONS={"d": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M8.5 3h7l1.6 2.4H21a1.5 1.5 0 0 1 1.5 1.5v12.6A1.5 1.5 0 0 1 21 21H3a1.5 1.5 0 0 1-1.5-1.5V6.9A1.5 1.5 0 0 1 3 5.4h3.9zM12 8.2a4.6 4.6 0 1 0 0 9.2a4.6 4.6 0 1 0 0-9.2z\"/></svg>", "p": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M6 3.2l15 8.8-15 8.8z\"/></svg>", "s": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M12 1.8l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1-5.4-4.9 7.2-.8z\"/></svg>", "f": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M14 1.5L3.5 13.6h7.2L9.5 22.5 20.5 10h-7.3z\"/></svg>", "c": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M7 2h15v15h-3.2V5.2H7z\"/><path d=\"M2 7h14.5v15H2z\"/></svg>", "g": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M2 12.5C2 7 4.6 4.1 9.6 3v3.4C7.4 7.2 6.4 8.6 6.3 10.6H10V21H2zM13 12.5C13 7 15.6 4.1 20.6 3v3.4c-2.2.8-3.2 2.2-3.3 4.2H21V21h-8z\"/></svg>"};window.TKM_ICONS=ICONS;
   function el(html){var d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild}
 
   /* top bar + menu */
@@ -68,6 +70,8 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){groups[keys.indexOf(x.target)].forEach(go);io.unobserve(x.target)}})},{rootMargin:'1200px 0px'});
     keys.forEach(function(k){io.observe(k)});
   })();
+
+  [].slice.call(document.querySelectorAll('.ico')).forEach(function(e){var k=e.className.replace('ico','').trim();if(ICONS[k])e.innerHTML=ICONS[k]});
 
   /* the player popup */
   var pop=el('<div class="pop" role="dialog" aria-modal="true" aria-label="Video"><button class="pill pop__x" type="button">Close</button><div class="pop__box"></div></div>');

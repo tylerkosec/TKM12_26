@@ -40,7 +40,8 @@
 <section class="sc sc--black" id="team">
   <div class="head"><h2 class="big">The media <i>team</i></h2><p class="lede">Your own media team without hiring one. We shoot once a month, turn it into 20 posts, put them out and answer the comments. Every quarter we come back for something bigger.</p></div>
   <div class="keyw">
-    <p class="keyw__lede">One shoot day a month. Twenty posts come out of it. <b>These colours mean the same thing everywhere on the site.</b></p>
+    <p class="keyw__lede">One shoot day a month. Twenty posts come out of it. <b>The colour tells you what kind it is. The icon tells you which one.</b></p>
+    <div class="keyw__fam"><span class="fd">Orange = shoot day</span><span class="fv">Blue = video</span><span class="fs">Black = still</span></div>
     <div class="key key--big key--six">
       <div><span class="ico d"></span><b>Shoot day</b><span>A day on site</span></div>
       <div><span class="ico p"></span><b>Produced video</b><span>Polished, one a week</span></div>
@@ -133,10 +134,10 @@
     var g=m.querySelector('.mcal__g'),off=2,n=0,h='';
     for(var c=0;c<35;c++){var dd=c-off+1;
       if(dd<1||dd>30){h+='<div class="mcal__d x"></div>';continue}
-      h+='<div class="mcal__d">'+(days[dd]?'':dd)+(days[dd]||[]).map(function(k){return '<i class="'+k+'" style="--i:'+(n++)+'" title="'+NAMES[k]+'"></i>'}).join('')+'</div>'}
+      h+='<div class="mcal__d">'+(days[dd]?'':dd)+(days[dd]||[]).map(function(k){return '<i class="'+k+'" style="--i:'+(n++)+'" title="'+NAMES[k]+'">'+(window.TKM_ICONS||{})[k]+'</i>'}).join('')+'</div>'}
     g.innerHTML=h;
     var used={};Object.keys(days).forEach(function(k){days[k].forEach(function(x){used[x]=1})});
-    m.querySelector('.mcal__k').innerHTML=('d'+ORDER).split('').filter(function(k){return used[k]}).map(function(k){return '<span><u class="'+k+'"></u>'+NAMES[k]+'</span>'}).join('');
+    m.querySelector('.mcal__k').innerHTML=('d'+ORDER).split('').filter(function(k){return used[k]}).map(function(k){return '<span><u class="'+k+'">'+(window.TKM_ICONS||{})[k]+'</u>'+NAMES[k]+'</span>'}).join('');
   });
 })();
 </script>
