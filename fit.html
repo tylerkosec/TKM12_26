@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/dog-mark-blaze.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Unbounded:wght@500;700;800&display=swap">
+<style>
+/* The fit quiz in the new look: black page, bone type, solid blue answers, orange when picked. */
+:root{--blaze:#ff6a13;--black:#0a0a0a;--bone:#f7f4ee;--blue:#1a30e6;--display:"Big Shoulders Display",Impact,sans-serif;--ui:"Unbounded",system-ui,sans-serif;--read:"Unbounded",system-ui,sans-serif;--ink:#f7f4ee;--meta:#f7f4ee;--line:#2a2a2a;--pill:999px;--rule:6px;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--black);color:var(--bone);font:500 14px/1.6 var(--ui);padding-inline:18px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;gap:26px;padding:24px 0 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 12px var(--ui)}
+.top b{color:var(--blaze)}
+.back{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--bone);font:700 12px var(--ui)}
+.back:hover{color:var(--blaze)}
+.steps{display:grid;grid-auto-flow:column;gap:5px}
+.steps i{height:6px;background:#2a2a2a;border-radius:3px}.steps i.on{background:var(--blaze)}
+h1{margin:0;font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.88;font-size:clamp(2.6rem,9vw,4.6rem);text-wrap:balance}
+h2{margin:0;font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;font-size:clamp(1.8rem,5.5vw,2.8rem)}
+h1 em,h2 em{font-style:normal;color:var(--blaze)}
+p{margin:0}
+.lede{font-size:14px;line-height:1.6;max-width:48ch}
+.hint{font-size:12px;font-weight:700}
+.label{font:700 12px var(--ui)}
+.choices{display:flex;flex-direction:column;gap:9px}
+.choice{display:block;width:100%;text-align:left;cursor:pointer;font:600 14px/1.4 var(--ui);color:#fff;background:var(--blue);border:0;border-radius:16px;padding:1em 1.1em;transition:background .15s,color .15s}
+.choice:hover{background:#2c42ff}
+.choice:focus-visible{outline:3px solid var(--blaze);outline-offset:3px}
+.choice[aria-checked="true"]{background:var(--blaze);color:#0a0a0a}
+.field{width:100%;font:500 14px/1.5 var(--ui);color:#0a0a0a;background:var(--bone);border:0;border-radius:14px;padding:.9em 1em}
+.field::placeholder{color:#777}
+.field:focus{outline:3px solid var(--blaze)}
+textarea.field{min-height:130px;resize:vertical}
+.fields{display:flex;flex-wrap:wrap;gap:10px}.fields>*{flex:1 1 200px}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:var(--pill);cursor:pointer;background:var(--blaze);color:#0a0a0a;font:700 15px var(--ui);padding:1.1em 1.4em;line-height:1;text-decoration:none}
+.btn.ghost{background:var(--bone);color:#0a0a0a}
+.btn:hover{background:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn:focus-visible{outline:3px solid var(--blaze);outline-offset:3px}
+.scale{display:flex;flex-direction:column;gap:12px}
+.scale input{width:100%;accent-color:var(--blaze);height:34px}
+.scale__row{display:flex;justify-content:space-between;font-size:12px}
+.scale__n{font-family:var(--display);font-weight:900;font-size:5rem;line-height:.8;color:var(--blaze)}
+.said{background:var(--blue);border-radius:18px;padding:18px;font-size:15px;line-height:1.55}
+.said small{display:block;margin-bottom:6px;font:700 12px var(--ui)}
+.plan{background:var(--bone);color:#0a0a0a;border-radius:20px;padding:22px}
+.plan ul{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px}
+.plan li{line-height:1.55}
+.money{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:2px solid #d9d5cc}
+.money:last-child{border-bottom:0}
+.money b{font-family:var(--display);font-weight:900;font-size:1.8rem;white-space:nowrap}
+.money small{display:block;font-size:12px;color:#444}
+.give{background:var(--blaze);color:#0a0a0a;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.give h2{font-size:2rem}
+.give .btn{background:#0a0a0a;color:#fff}
+.give .btn.ghost{background:var(--bone);color:#0a0a0a}
+.foot{margin-top:auto;display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:700}
+.foot a{color:inherit}
+.note summary{cursor:pointer;font:700 12px var(--ui);list-style:none}
+.note summary::-webkit-details-marker{display:none}
+.note summary::before{content:"+ ";color:var(--blaze)}
+.note[open] summary::before{content:"\2212  "}
+.note textarea{margin-top:8px;min-height:90px}
+.tk{display:flex;align-items:flex-start;font-family:var(--display);font-weight:900;font-size:clamp(3.4rem,15vw,5.6rem);line-height:1;color:var(--blaze);height:1em;font-variant-numeric:tabular-nums}
+.tk__col{display:inline-block;height:1em;overflow:hidden;width:.56em;text-align:center}.tk__col.tk__lead{width:0}
+.tk__strip{display:flex;flex-direction:column;transition:transform 1.2s cubic-bezier(.45,0,.2,1)}
+.tk__strip i{font-style:normal;height:1em;line-height:1}.tk__dot{width:.22em;text-align:center}
+@media (prefers-reduced-motion:reduce){.tk__strip{transition:none}}
+.grp{display:flex;flex-direction:column;gap:8px}.grp small{font-weight:600}
+.chip{font-size:13px;padding:.8em 1em}
+.toast{min-height:1.2em;font-size:12px;font-weight:700;color:var(--blaze)}
+@media (prefers-reduced-motion:no-preference){.screen{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+.end{min-height:70svh;justify-content:center;gap:18px !important;display:flex;flex-direction:column}
+.end .label{font:700 12px var(--ui)}
+.end .e1{display:flex;flex-direction:column;gap:12px}
+.end .e1 h2{font-size:clamp(1.8rem,6vw,2.6rem);line-height:.92}
+.end .e1 .btn{padding:1.4em 1.4em;font-size:16px;margin:0}
+.end .e0{font:700 13px/1.5 var(--ui);margin-top:14px}
+.end .e2{display:flex;flex-direction:column;gap:12px}
+.end .e2 h1{font-size:clamp(3.6rem,14vw,7.5rem);line-height:.82;color:var(--blaze)}
+.end__price{font-family:var(--display);font-weight:900;font-size:clamp(1.8rem,6vw,3rem);line-height:1}
+.end__what{font-size:13px;line-height:1.55;max-width:40ch}
+.end__why{font-size:15px;line-height:1.6;max-width:36ch}
+.end__l{margin-top:6px}
+.end__list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;max-width:42ch}
+.end__list li{font-size:13px;line-height:1.5;padding-left:18px;position:relative}
+.end__list li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--blaze)}
+.end__next{font:700 13px/1.5 var(--ui);max-width:40ch;color:var(--bone)}
+.end .e3{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.end__guide{background:none;border:0;color:var(--bone);font:700 13px var(--ui);text-decoration:underline;text-underline-offset:5px;cursor:pointer;text-align:left;padding:4px 0}
+.end__guide:hover{color:var(--blaze)}
+.end__form{display:flex;flex-direction:column;gap:10px}
+.end__form .btn{background:var(--bone);color:#0a0a0a}
+</style>
+<title>Find your setup | Tyler Kosec Media</title>
+<meta name="description" content="Four taps, about 30 seconds. Tell me what is broken and I will tell you where I would start.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://tylerkosec.com/fit">
+<link rel="icon" type="image/png" href="/assets/dog-mark-blaze.png">
+<link rel="apple-touch-icon" href="/assets/dog-mark-blaze.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tyler Kosec Media">
+<meta property="og:title" content="Find your setup | Tyler Kosec Media">
+<meta property="og:description" content="Four taps, about 30 seconds. Tell me what is broken and I will tell you where I would start.">
+<meta property="og:url" content="https://tylerkosec.com/fit">
+<meta property="og:image" content="https://tylerkosec.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tyler Kosec Media">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tylerkosec.com/assets/og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const EMAIL = "tyler@tylerkosec.com";
+const BOOK  = "https://cal.com/tyler-kosec-iyhtld/15min";   /* Cal.com, confirmed 2026-10-21 */
+
+/* Rebuilt 2026-10-20: two steps.
+   STEP ONE is four taps. Cost and who-gets-the-jobs find the lane (video,
+   social, site, calls, all). Readiness and budget find the type of person.
+   The result is lane x type, then it offers the guide (email only) or the
+   call. The call opens STEP TWO: what they do, what they have tried, what
+   got in the way, and their business name and website, so the call can be
+   researched beforehand. Business name and website are required only to
+   book. Every question is a tap; typing is always optional. */
+const Q = [
+  { id:"cost", q:"What's costing you the most right now?", ticker:true,
+    o:[["Nobody around here knows we exist","VIDEO"],
+       ["Looking smaller than we are","SITE"],
+       ["Missed calls that never call back","CALLS"],
+       ["A feed nobody has posted to in months","SOCIAL"],
+       ["My own time. I'm doing all of it myself","ALL"]] },
+
+  { id:"who", q:"Who's getting the jobs you should be getting?",
+    o:[["The shop with better photos and video","VIDEO"],
+       ["The one with the better website","SITE"],
+       ["Whoever picked up the phone first","CALLS"],
+       ["The one that's everywhere online","SOCIAL"],
+       ["Honestly, I don't know","?"]] },
+
+  { id:"ready", kind:"scale", q:"One to ten. How ready are you to do something about it?",
+    lo:"Just looking", hi:"Ready now" },
+
+  { id:"spend", q:"What were you thinking of spending?",
+    sub:"Rough is fine. It only changes what I put in front of you.",
+    o:[["Under $2,500","a"],["$2,500 to $5,000","b"],["$5,000 to $15,000","c"],
+       ["$15,000 to $50,000","d"],["$50,000 and up","e"],
+       ["No idea. Tell me what it should be","x"]] }
+];
+const qText = q => q.q;
+
+/* step two */
+const TRADE = ["Trades or home services","Restaurant or retail","Health or wellness","Professional services","Something else"];
+const EXP = [["I've hired someone before","H"],["I've looked into it, but haven't hired anyone","L"],
+             ["This would be my first time exploring it","F"],["I see ads for this all the time","A"]];
+const EXPQ = { H:"What was missing from that experience?", L:"What kept you from moving forward?",
+               F:"What's your biggest concern about hiring someone for this?",
+               A:"What's kept you from looking into a service like this?" };
+const OBJ = [["The price didn't seem worth it","price"],["I wasn't sure what I'd actually get","scope"],
+             ["I wasn't sure who to trust","trust"],["I'd had a bad experience before","burned"],
+             ["I wasn't convinced it would solve my problem","value"],["The timing wasn't right","timing"],
+             ["Something else","other"]];
+
+const LANE = {
+  VIDEO:{ name:"Getting you seen", does:[
+    "One day a month I come out and film the actual work.",
+    "Every week you get something polished and something made for the feed.",
+    "Handed over on a date we set in writing."] },
+  SOCIAL:{ name:"Running your feed", does:[
+    "One shoot day a month, and I post it for you.",
+    "Captions, sizes and the schedule handled. You stop thinking about it.",
+    "Something polished and something made for the feed, every week."] },
+  SITE:{ name:"Fixing what they find", does:[
+    "I build the site. I write it and I shoot what it needs.",
+    "It goes live on a date we set. The domain stays in your name.",
+    "Real photos of your work on it, not stock."] },
+  CALLS:{ name:"Catching what comes in", does:[
+    "Every call you miss gets answered, day or night.",
+    "You get their name, number, what they need and a good time to call back, sent to your phone.",
+    "It never quotes prices, and it sounds like a friendly front desk."] },
+  ALL:{ name:"Running the whole thing", does:[
+    "On site most weeks. Everything made, posted and reported.",
+    "I run it like the department you were about to hire.",
+    "Except I also shoot it and cut it."] }
+};
+const LATER = { VIDEO:"video worth posting", SOCIAL:"someone running your feed",
+  SITE:"a website that matches the work", CALLS:"catching the calls that slip", ALL:"the whole department" };
+
+const OFFER = {
+  entry:["Package 1","1 shoot day, 6 Social-First Videos, 2 carousels, a Signature Video every other month","$1,000/mo"],
+  v2500:["Package 2","1 shoot day, 2 Signature Videos, 6 Social-First Videos, 2 carousels","$2,500/mo"],
+  post: ["Optional posting","I put it all out for you, captions and sizes","+$1,000/mo"],
+  v4000:["Package 3","1 shoot day, 4 Signature, 10 Social-First, 4 carousels, a brand film every quarter, social media management","$4,000/mo"],
+  dept: ["Package 4","3 shoot days, 8 Signature, 20 Social-First, 10 carousels, a brand film every month, social media management","From $10,000/mo"],
+  land: ["Landing Page","One page. Who you are, what you do, how to reach you","$500"],
+  biz:  ["Full Website","Up to 5 pages, a page for each main service, your own photos and video","$2,500"],
+  svc:  ["Journey page","Your whole story in one scroll, built around your own video","$5,000"],
+  lead: ["AI receptionist","Picks up when you cannot and sends you the details. Built once, then kept running","$1,500 + $250/mo"]
+};
+const MENU = {
+  VIDEO:  { start:["entry","v2500"], full:["v4000","dept"] },
+  SOCIAL: { start:["entry","v2500"], full:["v4000","dept"] },
+  SITE:   { start:["land","biz"],   full:["svc","dept"] },
+  CALLS:  { start:["lead","land"],  full:["lead","biz","dept"] },
+  ALL:    { start:["entry","v2500"], full:["dept","v4000"] }
+};
+
+const TYPE = {
+  money:{ label:"You're ready, and you've got room to do it properly.",
+    h:"Let's book it",
+    p:"Fifteen minutes this week. Tell me about your business first, so I've done my homework and you're not repeating yourself. No pitch deck.",
+    show:"full" },
+  tight:{ label:"You're ready. Let's start where it counts.",
+    h:"Start here",
+    p:"Start with the piece that moves the needle, and step up when it's paying for itself. Fifteen minutes and we'll pick it together.",
+    show:"start" },
+  unsure:{ label:"You don't need to know what it's called. That's my job.",
+    h:"Fifteen minutes, and you'll know",
+    p:"Tell me what's going on and I'll tell you what I'd make. No charge for that part.",
+    show:"one" },
+  scattered:{ label:"You're pulled a few ways. You don't need everything at once.",
+    h:"Here's the one to do first",
+    p:"Fix the first thing properly, then the next. Fifteen minutes and we'll put them in order.",
+    show:"one" },
+  looking:{ label:"You put yourself at {n} out of 10.",
+    h:"Just looking",
+    p:"You already know this is costing you. You just took a quiz about it. Just looking is how most businesses stay exactly where they are. Fifteen minutes with me gets you moving. If now isn't the time, take the guide. Reach out if you have any questions.",
+    show:"one" }
+};
+
+const ANSWER = {
+  price:"Every price is on the site, and the call is where we make it fit what you actually need.",
+  scope:"Everything is written down before we start: what you get, how many, and the date it lands.",
+  trust:"Look at the work first. Then fifteen minutes on the phone, no pitch deck.",
+  burned:"Dates and deliverables go in writing, and you see the plan before anything gets shot.",
+  value:"Then we start with the one thing that costs you most and see if it moves.",
+  timing:"Then let's line it up now, so it's ready when the time comes."
+};
+
+let st = { i:0, a:{}, n:{}, about:{} };
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const total = Q.length;
+
+const bar  = n => '<div class="steps" style="grid-template-columns:repeat(' + total + ',1fr)">'
+  + Array.from({length:total},(_,k)=>'<i class="'+(k<n?"on":"")+'"></i>').join("") + '</div>';
+const head = (n, backId) => '<div class="top"><button class="back" id="'+(backId||"back")+'"'+(n<=1&&!backId?" hidden":"")
+  + '>&larr; Back</button><span>Tyler Kosec Media</span><span><b>'+Math.min(n,total)+'</b> / '+total+'</span></div>' + bar(n);
+
+/* ---------- the money ticker on question one ---------- */
+let tickTimer = null;
+function ticker(el){
+  el.innerHTML = '<span class="tk__sym">$</span>';
+  const add = () => { const c = document.createElement("span"); c.className = "tk__col";
+    c.innerHTML = '<span class="tk__strip">' + "0123456789".split("").map(d=>"<i>"+d+"</i>").join("") + '</span>';
+    el.appendChild(c); return c; };
+  const d = [add(), add(), add()];
+  const dot = document.createElement("span"); dot.className = "tk__dot"; dot.textContent = "."; el.appendChild(dot);
+  const c = [add(), add()];
+  let cents = 0;
+  const paint = () => {
+    const dollars = Math.floor(cents / 100), cc = cents % 100;
+    const ds = String(dollars).padStart(3, "0");
+    d.forEach((col, k) => {
+      col.querySelector(".tk__strip").style.transform = "translateY(" + (-ds[k] * 10) + "%)";
+      col.classList.toggle("tk__lead", k < 2 && dollars < Math.pow(10, 2 - k));
+    });
+    [Math.floor(cc / 10), cc % 10].forEach((v, k) => c[k].querySelector(".tk__strip").style.transform = "translateY(" + (-v * 10) + "%)");
+  };
+  paint();
+  clearInterval(tickTimer);
+  tickTimer = setInterval(() => { cents++; paint(); }, 1800);
+}
+
+/* ---------- lane and type ---------- */
+function lane(){
+  const a = st.a.cost && st.a.cost.key, b = st.a.who && st.a.who.key;
+  const main = a || "VIDEO";
+  const other = (b && b !== "?" && b !== main && main !== "ALL") ? b : null;
+  return { lane:main, other:other };
+}
+function type(){
+  const ready = st.a.ready || 5;
+  const sk = (st.a.spend && st.a.spend.key) || "x";
+  const l = lane();
+  if(ready <= 4) return "looking";
+  if(sk === "x" || (st.a.who && st.a.who.key === "?")) return "unsure";
+  if(l.other && ready <= 6) return "scattered";
+  return (sk === "c" || sk === "d" || sk === "e") ? "money" : "tight";
+}
+
+/* ---------- step one ---------- */
+function render(){
+  clearInterval(tickTimer);
+  if(st.i >= Q.length) return result();
+  const q = Q[st.i], n = st.i + 1, cur = st.a[q.id], note = st.n[q.id] || "";
+  let body = "";
+
+  if(q.kind === "scale"){
+    const v = cur || 5;
+    body = '<div class="scale"><span class="scale__n" id="num">'+v+'</span>'
+      + '<input type="range" min="1" max="10" step="1" value="'+v+'" id="rng" aria-label="How ready">'
+      + '<div class="scale__row"><span>1 &middot; '+esc(q.lo)+'</span><span>'
+      + esc(q.hi)+' &middot; 10</span></div></div><button class="btn" id="next">Next</button>';
+  } else {
+    body = '<div class="choices" role="radiogroup" aria-label="'+esc(qText(q))+'">'
+      + q.o.map((o,k)=>'<button class="choice" data-k="'+k+'" aria-checked="'
+        + !!(cur && cur.k === k) + '">' + esc(o[0]) + '</button>').join("") + '</div>';
+  }
+  body += '<details class="note"'+(note ? " open" : "")+'><summary>Add a note (optional)</summary>'
+    + '<textarea class="field" id="note" placeholder="Anything you want me to know">'+esc(note)+'</textarea></details>';
+
+  app.innerHTML = head(n)
+    + '<section class="screen" style="display:flex;flex-direction:column;gap:18px">'
+    + '<h1>'+esc(qText(q))+'</h1>'
+    + (q.ticker ? '<div class="tk" id="tk" aria-hidden="true"></div>' : "")
+    + (q.sub ? '<p class="lede">'+esc(q.sub)+'</p>' : "") + body + '</section>'
+    + '<div class="foot"><span>tylerkosec.com</span><span>'+esc(EMAIL)+'</span></div>';
+
+  if(q.ticker) ticker(document.getElementById("tk"));
+  const keep = () => { const t = document.getElementById("note"); if(t) st.n[q.id] = t.value.trim(); };
+
+  const back = document.getElementById("back");
+  if(back) back.onclick = () => { keep(); st.i = Math.max(0, st.i - 1); render(); };
+
+  app.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+    keep();
+    const k = +b.dataset.k;
+    st.a[q.id] = { k:k, text:q.o[k][0], key:q.o[k][1] };
+    app.querySelectorAll(".choice").forEach(x => x.setAttribute("aria-checked", x === b));
+    setTimeout(() => { st.i++; render(); }, 140);
+  });
+
+  const rng = document.getElementById("rng");
+  if(rng) rng.oninput = () => { document.getElementById("num").textContent = rng.value; };
+  const nx = document.getElementById("next");
+  if(nx) nx.onclick = () => { keep(); st.a[q.id] = +document.getElementById("rng").value; st.i++; render(); };
+  scrollTo(0, 0);
+}
+
+function summary(){
+  const L = ["TKM quiz", ""];
+  Q.forEach(q => {
+    const v = st.a[q.id];
+    const t = (v && v.text) ? v.text : ((v === 0 || v) ? String(v) : "(skipped)");
+    L.push(qText(q) + "\n-> " + t + (st.n[q.id] ? "\n   note: " + st.n[q.id] : ""));
+  });
+  const l = lane();
+  L.push("", "Lane: " + l.lane + (l.other ? " (also: " + l.other + ")" : ""), "Type: " + type());
+  return L.join("\n");
+}
+
+async function send(fields){
+  const body = new URLSearchParams(Object.assign({ "form-name":"fit-quiz", "company-website":"",
+    lane:lane().lane, type:type(), route:lane().lane,
+    readiness:String(st.a.ready || 5), summary:summary() }, fields));
+  const res = await fetch("/", { method:"POST",
+    headers:{ "Content-Type":"application/x-www-form-urlencoded" }, body:body.toString() });
+  if(!res.ok) throw new Error(res.status);
+}
+
+/* ---------- the result: lane x type ---------- */
+function result(){
+  const A = st.a, cost = A.cost && A.cost.key || "VIDEO", who = A.who && A.who.key || "?", sk = (A.spend && A.spend.key) || "x";
+  const ready = A.ready || 5;
+  /* what each lane starts with, small to big */
+  const LADDER = { VIDEO:["entry","v2500","v4000","dept"], SOCIAL:["v2500","v4000","dept"], SITE:["land","biz","svc"], CALLS:["lead"], ALL:["v4000","dept"] };
+  const lad = LADDER[cost] || LADDER.VIDEO;
+  let idx = { a:0, b:1, c:2, d:3, e:3, x:1 }[sk];
+  if(ready <= 4) idx -= 1;                       /* just looking: a smaller first step */
+  idx = Math.max(0, Math.min(idx, lad.length - 1));
+  const o = OFFER[lad[idx]];
+  /* the sentence is built from their own answers, so any combination reads differently */
+  const COST = { VIDEO:"nobody around you knows you exist", SITE:"you look smaller than you are", CALLS:"calls are slipping through and never call back",
+                 SOCIAL:"your feed has been quiet for months", ALL:"you are doing all of it yourself" };
+  const WHO = { VIDEO:"the shop with better photos and video", SITE:"the one with the better website", CALLS:"whoever picks up the phone first",
+                SOCIAL:"the one that is everywhere online" };
+  const SPEND = { a:"under $2,500", b:"$2,500 to $5,000", c:"$5,000 to $15,000", d:"$15,000 to $50,000", e:"$50,000 and up" };
+  let why = "You said " + COST[cost] + (WHO[who] ? ", and " + WHO[who] + " is getting the jobs you should be getting" : "") + ". ";
+  why += (SPEND[sk] ? "With " + SPEND[sk] + " to spend, " : "You were not sure what to spend, so ") + "I would start here";
+  const FIX = { VIDEO:"It puts real video of your work in front of the people who have not found you yet.", SITE:"It makes the first thing people see match the quality of your work.",
+                CALLS:"It answers every call you miss and sends you who called, what they need and when to call back.", SOCIAL:"It keeps you in front of people every week without you having to post.",
+                ALL:"It takes the whole load off you: made, posted and managed." };
+  why += ready <= 4 ? ", small, to see if it moves things. " : ready >= 8 ? ", and you said you are ready, so I would start now. " : ". ";
+  why += FIX[cost];
+  /* what comes next */
+  let next;
+  if(WHO[who] && who !== cost && who !== "ALL"){ const o2 = OFFER[(LADDER[who] || [])[0]]; next = o2 ? "Next, " + o2[0] + " (" + o2[2] + ") for the " + ({ VIDEO:"photos and video", SITE:"website", CALLS:"missed calls", SOCIAL:"online presence" }[who]) + " gap." : ""; }
+  else if(who === "?") next = "Not sure what is winning your jobs? That is what the call is for.";
+  else next = { VIDEO:"Then posting, +$1,000/mo, when you want it off your plate.", SOCIAL:"Then the whole department once this is paying for itself.",
+                SITE:"Then monthly upkeep, +$500/mo, so it stays current.", CALLS:"Then a Landing Page ($500), so the calls have somewhere to come from.", ALL:"Then ads, made instead of quoted." }[cost];
+  const top = ready <= 4 ? "No pressure. Fifteen minutes to see if it even fits." : ready >= 8 ? "You are ready. Pick a time and we start." : "Fifteen minutes and I will tell you what I would do.";
+  app.innerHTML = '<div class="top"><button class="back" id="edit">&larr; Change my answers</button><span>Tyler Kosec Media</span><span></span></div>'
+    + '<section class="screen end">'
+    + '<div class="e1"><span class="label">Best way to start</span><h2>' + esc(top) + '</h2>'
+    + '<a class="btn" id="book" href="' + BOOK + '" target="_blank" rel="noopener">Book 15 minutes</a></div>'
+    + '<p class="e0">Or skip the call. This is what I would pick for you:</p>'
+    + '<div class="e2"><span class="label">I would start with</span><h1>' + esc(o[0]) + '</h1>'
+    + '<p class="end__price">' + esc(o[2]) + '</p>'
+    + '<p class="end__why">' + esc(why) + '</p>'
+    + '<span class="label end__l">What you get</span><ul class="end__list">' + LANE[cost].does.map(d => '<li>' + esc(d) + '</li>').join("") + '</ul>'
+    + (next ? '<p class="end__next">' + esc(next) + '</p>' : "") + '</div>'
+    + '<div class="e3"><button class="end__guide" id="gbtn" type="button">Take this either way: get the free video guide</button>'
+    + '<div class="end__form" id="gform" hidden>'
+    + '<input class="field" id="em" type="email" inputmode="email" placeholder="Your email" autocomplete="email">'
+    + '<button class="btn" id="send">Send me the guide</button>'
+    + '<div class="toast" id="toast" aria-live="polite"></div></div></div>'
+    + '</section>';
+  document.getElementById("edit").onclick = () => { st.i = 0; render(); };
+  document.getElementById("gbtn").onclick = () => { document.getElementById("gform").hidden = false; document.getElementById("gbtn").hidden = true; document.getElementById("em").focus(); };
+  const toast = document.getElementById("toast");
+  document.getElementById("send").onclick = async () => {
+    const em = document.getElementById("em").value.trim();
+    if(em.indexOf("@") < 1){ toast.textContent = "Need an email to send it to."; return; }
+    const btn = document.getElementById("send");
+    btn.disabled = true; btn.textContent = "Sending...";
+    try{ await send({ kind:"guide", email:em }); location.href = "/guide"; }
+    catch(e){ btn.disabled = false; btn.textContent = "Send me the guide"; toast.textContent = "That did not go through. Email me at " + EMAIL + " and I will send it over."; }
+  };
+  document.getElementById("book").addEventListener("click", () => { try{ send({ kind:"call" }); }catch(e){} });
+  scrollTo(0, 0);
+}
+
+/* ---------- step two: tell me about your business ---------- */
+function about(){
+  const A = st.about;
+  const chips = (key, list, label) => '<div class="grp"><span class="label">' + esc(label) + '</span><div class="choices" role="radiogroup" aria-label="' + esc(label) + '">'
+    + list.map((o,k) => '<button class="choice chip" data-g="' + key + '" data-k="' + k + '" aria-checked="' + (A[key] && A[key].k === k) + '">' + esc(o[0]) + '</button>').join("") + '</div></div>';
+  const trade = TRADE.map(t => [t, t]);
+
+  app.innerHTML = head(total, "backabout")
+    + '<section class="screen" style="display:flex;flex-direction:column;gap:20px">'
+    + '<h1>Tell me about your business</h1>'
+    + '<p class="lede">So I can look you up before we talk. I do the homework, and you do not have to repeat yourself on the call.</p>'
+    + '<div class="grp"><label class="label" for="biz">Business name</label><input class="field" id="biz" autocomplete="organization" value="' + esc(A.biz || "") + '"></div>'
+    + '<div class="grp"><label class="label" for="site">Website or Instagram</label><input class="field" id="site" placeholder="yourbusiness.com or @yourbusiness" value="' + esc(A.site || "") + '"></div>'
+    + chips("trade", trade, "What do you do?")
+    + chips("exp", EXP, "Which best describes your experience with services like this?")
+    + '<div class="grp" id="objwrap">' + (A.exp ? objGroup() : "") + '</div>'
+    + '<div class="grp"><label class="label" for="nm">Your name <small>(optional)</small></label><input class="field" id="nm" autocomplete="name" value="' + esc(A.name || "") + '"></div>'
+    + '<div class="grp"><label class="label" for="ph">Phone <small>(optional)</small></label><input class="field" id="ph" type="tel" autocomplete="tel" value="' + esc(A.phone || "") + '"></div>'
+    + '<button class="btn" id="go">Send it and pick a time</button>'
+    + '<div class="toast" id="toast" aria-live="polite"></div></section>'
+    + '<div class="foot"><span>tylerkosec.com</span><span>' + esc(EMAIL) + '</span></div>';
+
+  function objGroup(){
+    return chips("obj", OBJ, EXPQ[A.exp.key] || EXPQ.F);
+  }
+  const keep = () => { A.biz = document.getElementById("biz").value.trim(); A.site = document.getElementById("site").value.trim();
+    A.name = document.getElementById("nm").value.trim(); A.phone = document.getElementById("ph").value.trim(); };
+  const wire = () => app.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    keep();
+    const g = b.dataset.g, k = +b.dataset.k;
+    const list = g === "trade" ? trade : g === "exp" ? EXP : OBJ;
+    A[g] = { k:k, text:list[k][0], key:list[k][1] };
+    if(g === "exp" && A.obj) delete A.obj;           /* a new answer changes the follow-up question */
+    app.querySelectorAll('.chip[data-g="' + g + '"]').forEach(x => x.setAttribute("aria-checked", x === b));
+    if(g === "exp"){ document.getElementById("objwrap").innerHTML = objGroup(); wire(); }
+  });
+  wire();
+
+  document.getElementById("backabout").onclick = () => { keep(); result(); };
+  document.getElementById("go").onclick = async () => {
+    keep();
+    const toast = document.getElementById("toast");
+    if(!A.biz || !A.site){ toast.textContent = "Business name and website or Instagram, so I can look you up."; return; }
+    const btn = document.getElementById("go");
+    btn.disabled = true; btn.textContent = "Sending...";
+    try{
+      await send({ kind:"call", business:A.biz, website:A.site, name:A.name || "", phone:A.phone || "",
+        trade:(A.trade && A.trade.text) || "", experience:(A.exp && A.exp.text) || "",
+        objection:(A.obj && A.obj.text) || "" });
+      done();
+    }catch(e){
+      btn.disabled = false; btn.textContent = "Send it and pick a time";
+      toast.textContent = "That did not go through. Email me at " + EMAIL + " and I will find you a time.";
+    }
+  };
+  scrollTo(0, 0);
+}
+
+function done(){
+  const A = st.about, k = A.obj && A.obj.key;
+  const line = A.obj ? (ANSWER[k] || (A.obj.text ? "You said: “" + A.obj.text + "”. We start there on the call." : "")) : "";
+  app.innerHTML = head(total, "backdone")
+    + '<section class="screen" style="display:flex;flex-direction:column;gap:22px">'
+    + '<span class="label">Got it</span>'
+    + '<h1>Now pick a time<em>.</em></h1>'
+    + '<p class="lede">I will look up ' + esc(A.biz) + ' before we talk.</p>'
+    + (line ? '<div class="said"><small>About what got in the way</small>' + esc(line) + '</div>' : "")
+    + '<a class="btn" href="' + BOOK + '" target="_blank" rel="noopener">Pick a time</a>'
+    + '<button class="btn ghost" id="again">Start over</button></section>'
+    + '<div class="foot"><span>tylerkosec.com</span><span>' + esc(EMAIL) + '</span></div>';
+  document.getElementById("backdone").hidden = true;
+  document.getElementById("again").onclick = () => { st = { i:0, a:{}, n:{}, about:{} }; render(); };
+  scrollTo(0, 0);
+}
+
+render();
+</script>
+
+<!-- Netlify finds forms by scanning static HTML at build time, and this page
+     draws itself in JS, so the field list lives here. Hidden, read by the build. -->
+<form hidden method='post' name='fit-quiz'><input type='hidden' name='form-name' value='fit-quiz' />
+  <input type="email" name="email">
+  <input type="text" name="route">
+  <input type="text" name="lane">
+  <input type="text" name="type">
+  <input type="text" name="kind">
+  <input type="text" name="readiness">
+  <input type="text" name="trade">
+  <input type="text" name="experience">
+  <input type="text" name="objection">
+  <input type="text" name="business">
+  <input type="text" name="website">
+  <input type="text" name="name">
+  <input type="text" name="phone">
+  <textarea name="summary"></textarea>
+  <input type="text" name="company-website">
+</form>
+</body>
+</html>
